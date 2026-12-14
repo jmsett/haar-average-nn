@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{dsfont}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\title{Closed form for the Haar-averaged two-qubit\\ non-local nonstabilizerness}
+\author{Juan Manuel Henning and Salwa Shaglel\\[0.5em]
+\small Institute for Quantum Inspired and Quantum Optimization,\\
+\small Hamburg University of Technology (TUHH), Hamburg, Germany}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+Qian and Wang showed that, for two-qubit pure states, the non-local nonstabilizerness (NN) based on the second stabilizer R\'enyi entropy is a function of the entanglement spectrum alone.
+They evaluated its average over Haar-random states numerically, $\approx0.1917$, and left a closed form open.
+We show that $\langle\mathcal{M}\rangle_{\mathrm{Haar}}=10/3-\pi$.
+The derivation averages the NN against the Haar density of the Schmidt weight instead of against the distribution of the NN itself, which avoids inverting the NN as a function of the spectrum and leaves an elementary integral.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+The non-local nonstabilizerness of a bipartite pure state is the nonstabilizerness that no local unitary can remove~\cite[Eq.~(1)]{qian2025},
+\begin{equation}
+\mathcal{M}(|\Psi\rangle)=\min_{U_A\otimes U_B}M\big(U_A\otimes U_B|\Psi\rangle\big),
+\end{equation}
+where, throughout, $M$ is the second stabilizer R\'enyi entropy (SRE)~\cite{leone2022} with the natural logarithm,
+\begin{equation}
+M(|\psi\rangle)=-\ln\Big(\frac{1}{2^N}\sum_{\mu_1,\dots,\mu_N}\langle\psi|\sigma_{\mu_1}\otimes\cdots\otimes\sigma_{\mu_N}|\psi\rangle^4\Big),
+\end{equation}
+for $N$ qubits, with $\sigma_\mu$, $\mu\in\{0,x,y,z\}$, the Pauli matrices and $\sigma_0\equiv\mathds{1}$.
+
+Qian and Wang showed that for two-qubit pure states $\mathcal{M}$ is an explicit function of the entanglement spectrum, and derived its distribution over Haar-random states~\cite{qian2025}.
+They noted that a closed form for its Haar average, analogous to Page's result for the entanglement entropy~\cite{page1993,sen1996}, remained open; numerically it is $\approx0.1917$~\cite[Sec.~III and App.~C]{qian2025}.
+Here we obtain
+\begin{equation}
+\langle\mathcal{M}\rangle_{\mathrm{Haar}}=\frac{10}{3}-\pi\approx0.191741 .
+\label{eq:result}
+\end{equation}
+The same value was posted earlier, without peer review, in a public GitHub issue that also reduces $\bar y$ to the integral of Eq.~\eqref{eq:yu} and evaluates it with an explicit antiderivative~\cite{omega2026}.
+A Lean~4 proof was merged in the same repository on the same day~\cite{omega2026pr}, and a second Lean~4 formalization was released later~\cite{lean4human2026}.
+We obtained the result independently.
+Here we give a short derivation that evaluates the integral through an elementary factorization, verify it numerically, and note two minor corrections to Ref.~\cite[App.~C]{qian2025}.
+
+\section{Setup}
+\label{sec:setup}
+\emph{NN of two-qubit pure states.}
+Let $|\Psi\rangle$ have entanglement spectrum $\{x,1-x\}$, with $x\equiv\cos^2\theta$ and $\theta\in[0,\pi/2]$.\footnote{Appendix~C of Ref.~\cite{qian2025} writes this spectrum as $\{\cos\theta,\sin\theta\}$; it should read $\{\cos^2\theta,\sin^2\theta\}$.}
+By the Theorem and Corollary of Ref.~\cite{qian2025} (Sec.~III; proof in its App.~B),
+\begin{equation}
+\mathcal{M}=\ln\!\left(\frac{8}{7+\cos(8\theta)}\right)
+=-\ln\!\big(1+4x(x-1)(1-2x)^2\big)
+=-\ln\!\left(1-u^2+u^4\right),
+\quad u\equiv2x-1=\cos2\theta .
+\label{eq:M}
+\end{equation}
+Here $u=\lambda_1-\lambda_2$ with $(\lambda_1,\lambda_2)=(x,1-x)$, the difference of the two Schmidt weights.
+The last form follows directly from the Pauli expectation values of $\cos\theta|00\rangle+\sin\theta|11\rangle$ (Appendix~\ref{app:sre}).
+$\mathcal{M}$ vanishes for product ($u=\pm1$) and maximally entangled ($u=0$) states, and is maximal, $\ln(4/3)$, at $u^2=\tfrac12$.
+
+\emph{Haar density of the Schmidt weight.}
+For a Haar-random two-qubit pure state, the Schmidt weight $x$, with no ordering imposed between $x$ and $1-x$, has density~\cite{lloyd1988,page1993,zyczkowski2001}
+\begin{equation}
+P(x)=3(1-2x)^2,\qquad x\in[0,1],
+\label{eq:Px}
+\end{equation}
+as used in Ref.~\cite[App.~C]{qian2025}.
+Both $P(x)$ and $\mathcal{M}(x)$ are invariant under $x\leftrightarrow1-x$, the relabeling of the two eigenvalues (Appendix~\ref{app:haar}).
+
+\section{Derivation}
+\label{sec:derivation}
+\emph{Averaging over the Schmidt weight.}
+Reference~\cite{qian2025} derives the distribution $P(y)$ of $y\equiv\mathcal{M}$ and evaluates the Haar average $\bar y\equiv\langle\mathcal{M}\rangle_{\mathrm{Haar}}=\int y\,P(y)\,dy$ numerically.
+Since $y$ is a function of $x$, its mean is equivalently
+\begin{equation}
+\bar y=\int_0^1\mathcal{M}(x)\,P(x)\,dx
+=-\int_0^1 3(1-2x)^2\,\ln\!\big(1+4x(x-1)(1-2x)^2\big)\,dx .
+\label{eq:yx}
+\end{equation}
+This form requires neither $P(y)$ nor the inverse of $\mathcal{M}(x)$, which is four-valued (Appendix~\ref{app:branches}), and its integrand is a polynomial times the logarithm of a polynomial.
+
+\emph{Evaluation.}
+With $u=2x-1$, $P(x)\,dx=\tfrac32u^2\,du$ and Eq.~\eqref{eq:M} give an even integrand on $[-1,1]$, so
+\begin{equation}
+\bar y=-\frac32\int_{-1}^{1}u^2\ln\!\left(1-u^2+u^4\right)du
+=-3\int_0^1u^2\ln\!\left(1-u^2+u^4\right)du .
+\label{eq:yu}
+\end{equation}
+The sum of cubes, $(1+u^2)(1-u^2+u^4)=1+u^6$, splits the logarithm, $\ln(1-u^2+u^4)=\ln(1+u^6)-\ln(1+u^2)$, so that
+\begin{equation}
+\int_0^1u^2\ln\!\left(1-u^2+u^4\right)du=I_1-I_2,\qquad
+I_1=\int_0^1u^2\ln(1+u^6)\,du,\quad
+I_2=\int_0^1u^2\ln(1+u^2)\,du .
+\end{equation}
+Substituting $v=u^3$ in $I_1$ and integrating both by parts (Appendix~\ref{app:integrals}),
+\begin{equation}
+I_1=\frac13\left(\ln2-2+\frac{\pi}{2}\right),\qquad
+I_2=\frac{\ln2}{3}-\frac{\pi}{6}+\frac49 .
+\label{eq:I12}
+\end{equation}
+The $\ln2$ terms cancel, $I_1-I_2=\pi/3-10/9$, and Eq.~\eqref{eq:yu} gives Eq.~\eqref{eq:result}.
+
+\section{Numerical verification}
+\label{sec:numerics}
+The result agrees with the numerical value $0.1917$ of Ref.~\cite[App.~C]{qian2025}.
+It also matches direct quadrature of Eq.~\eqref{eq:yx} to machine precision, the mean of the paper's $P(y)$ to better than $10^{-11}$, and Monte Carlo sampling of $4\times10^5$ Haar-random states, $0.19156\pm0.00013$ (one standard error).
+Details are in Appendix~\ref{app:numerics}; all checks are reproduced by \texttt{scripts/verify\_haar\_average.py}.
+
+\section{Discussion}
+\label{sec:discussion}
+Equation~\eqref{eq:result} is the NN counterpart of Page's average entanglement entropy, which for two qubits is $\langle S\rangle_{\mathrm{Haar}}=1/3$~\cite{page1993,sen1996}.
+The result rests on the Theorem of Ref.~\cite{qian2025}, that the Schmidt form minimizes the second SRE over local unitaries, and applies to NN defined with the second SRE.
+The reduction of Sec.~\ref{sec:derivation} applies to any function of the Schmidt weight, for instance the statistical moments $\int_0^1\mathcal{M}(x)^k P(x)\,dx$ of the NN distribution, but their closed forms are not addressed here.
+
+\IfFileExists{outlook.tex}{\input{outlook.tex}}{}
+
+\section*{Acknowledgments}
+The derivation and the manuscript were prepared with the assistance of the AI model Claude Opus~5.5 (Anthropic).
+
+\appendix
+
+\section{Two-qubit SRE in Schmidt form}
+\label{app:sre}
+Following Ref.~\cite[App.~B]{qian2025}, write $R_{\mu\nu}\equiv\langle\psi_\theta|\sigma_\mu\otimes\sigma_\nu|\psi_\theta\rangle$ for $|\psi_\theta\rangle=\cos\theta|00\rangle+\sin\theta|11\rangle$, with $\mu,\nu\in\{0,x,y,z\}$ and $\sigma_0\equiv\mathds{1}$.
+Using $\sigma_z|0\rangle=|0\rangle$, $\sigma_z|1\rangle=-|1\rangle$,
+\begin{equation}
+(\sigma_z\otimes\mathds{1})|\psi_\theta\rangle=\cos\theta|00\rangle-\sin\theta|11\rangle
+\quad\Longrightarrow\quad
+R_{z0}=\cos^2\theta-\sin^2\theta=\cos2\theta .
+\end{equation}
+Likewise $R_{0z}=\cos2\theta$, and $R_{zz}=R_{00}=1$ because $\sigma_z\otimes\sigma_z$ leaves $|00\rangle$ and $|11\rangle$ unchanged.
+Using $\sigma_x|0\rangle=|1\rangle$, $\sigma_x|1\rangle=|0\rangle$,
+\begin{equation}
+(\sigma_x\otimes\sigma_x)|\psi_\theta\rangle=\cos\theta|11\rangle+\sin\theta|00\rangle
+\quad\Longrightarrow\quad
+R_{xx}=2\sin\theta\cos\theta=\sin2\theta .
+\end{equation}
+With $\sigma_y|0\rangle=i|1\rangle$, $\sigma_y|1\rangle=-i|0\rangle$, the same steps give $(\sigma_y\otimes\sigma_y)|\psi_\theta\rangle=-\cos\theta|11\rangle-\sin\theta|00\rangle$, so $R_{yy}=-\sin2\theta$, while the two cross terms cancel in $R_{xy}=R_{yx}=0$.
+The remaining eight entries have exactly one of $\mu,\nu$ in $\{x,y\}$, so $\sigma_\mu\otimes\sigma_\nu$ flips one qubit and maps $|\psi_\theta\rangle$ into $\mathrm{span}\{|01\rangle,|10\rangle\}$, which is orthogonal to $|\psi_\theta\rangle$; these entries vanish.
+In summary, the only nonzero entries are
+\begin{equation}
+R_{00}=R_{zz}=1,\qquad
+R_{z0}=R_{0z}=\cos2\theta,\qquad
+R_{xx}=-R_{yy}=\sin2\theta ,
+\end{equation}
+in agreement with the matrix $R$ of Ref.~\cite[App.~B]{qian2025}.
+With $u=\cos2\theta$, so $\sin^22\theta=1-u^2$,
+\begin{equation}
+\frac14\sum_{\mu\nu}R_{\mu\nu}^4=\frac14\left(2+2u^4+2(1-u^2)^2\right)=1-u^2+u^4 ,
+\qquad\text{so}\qquad
+M(|\psi_\theta\rangle)=-\ln\!\left(1-u^2+u^4\right).
+\label{eq:Mu}
+\end{equation}
+
+\emph{Equivalence of the three forms in Eq.~\eqref{eq:M}.}
+Applying $\cos2\alpha=2\cos^2\alpha-1$ twice,
+\begin{equation}
+\cos4\theta=2u^2-1,\qquad \cos8\theta=2(2u^2-1)^2-1=8u^4-8u^2+1
+\;\;\Longrightarrow\;\; 7+\cos8\theta=8\left(1-u^2+u^4\right),
+\end{equation}
+and $u=2x-1$ gives $1-u^2=4x(1-x)$, hence $u^2(1-u^2)=-4x(x-1)(1-2x)^2$ and $1-u^2+u^4=1+4x(x-1)(1-2x)^2$.
+
+\emph{The average in the variable $\theta$.}
+In the paper's variable, $x=\cos^2\theta$ with $\theta\in[0,\pi/2]$ gives $dx=-\sin(2\theta)\,d\theta$ and $1-2x=-\cos2\theta$; reversing the limits to absorb the sign,
+\begin{equation}
+\bar y=\int_0^{\pi/2}3\cos^2(2\theta)\,\sin(2\theta)\,
+\ln\!\left(\frac{8}{7+\cos(8\theta)}\right)d\theta .
+\end{equation}
+The substitution $u=\cos2\theta$, $du=-2\sin(2\theta)\,d\theta$, returns Eq.~\eqref{eq:yu}.
+
+\section{\texorpdfstring{Haar density and the symmetry $x\leftrightarrow1-x$}{Haar density and the symmetry x <-> 1-x}}
+\label{app:haar}
+For a Haar-random pure state on $\mathbb{C}^m\otimes\mathbb{C}^n$ ($m\le n$), the eigenvalues of the reduced density matrix are distributed as~\cite{lloyd1988,page1993,zyczkowski2001}
+\begin{equation}
+P(\lambda_1,\dots,\lambda_m)\propto
+\delta\Big(1-\sum_i\lambda_i\Big)\prod_{i<j}(\lambda_i-\lambda_j)^2\prod_k\lambda_k^{\,n-m};
+\end{equation}
+it was first obtained by Lloyd and Pagels~\cite{lloyd1988} and is derived explicitly, with its normalization, in Ref.~\cite[Eqs.~(30)--(31)]{zyczkowski2001}.
+For two qubits ($m=n=2$) the last product is $1$, and setting $\lambda_1=x$, $\lambda_2=1-x$ gives $P(x)\propto(1-2x)^2$; the normalization $\int_0^1(1-2x)^2\,dx=\tfrac13$ yields Eq.~\eqref{eq:Px}.
+The factor $(\lambda_i-\lambda_j)^2$ vanishes whenever two eigenvalues coincide (``eigenvalue repulsion'', as in random-matrix theory); for two qubits, maximally entangled states ($x=\tfrac12$) therefore have zero density.
+
+\emph{The symmetry as a relabeling.}
+The density is over \emph{unordered} eigenvalues: nothing fixes which eigenvalue of $\rho_A$ is called $\lambda_1$, so $x$ runs over all of $[0,1]$.
+A state with spectrum $\{x,1-x\}$ is therefore described both by $(\lambda_1,\lambda_2)=(x,1-x)$ and by $(\lambda_1,\lambda_2)=(1-x,x)$, i.e.\ by $x$ and by $1-x$.
+Hence swapping the labels, $\lambda_1\leftrightarrow\lambda_2$, is exactly the map $x\mapsto1-x$.
+Physically, $x=\cos^2\theta\mapsto1-x=\sin^2\theta$ sends $|\psi_\theta\rangle$ to $\sin\theta|00\rangle+\cos\theta|11\rangle=(\sigma_x\otimes\sigma_x)|\psi_\theta\rangle$.
+
+\emph{Invariance.}
+$P(x)$ is unchanged because $(1-2(1-x))^2=(2x-1)^2=(1-2x)^2$.
+For $\mathcal{M}$, Eq.~\eqref{eq:M} depends on $x$ only through
+\begin{equation}
+x(x-1)\;\mapsto\;(1-x)(-x)=x(x-1),\qquad
+(1-2x)^2\;\mapsto\;(2x-1)^2=(1-2x)^2 ,
+\end{equation}
+so $\mathcal{M}(1-x)=\mathcal{M}(x)$.
+Equivalently, $u\mapsto-u$ and $-\ln(1-u^2+u^4)$ is even in $u$; this is the evenness used in Eq.~\eqref{eq:yu}.
+Physically, the two states are related by the local unitary $\sigma_x\otimes\sigma_x$, which does not change $\mathcal{M}$.
+Consequently, ordering the eigenvalues ($x\in[\tfrac12,1]$, where the density doubles to $P(x)=6(1-2x)^2$) gives the same average.
+
+\section{\texorpdfstring{The distribution $P(y)$ and its branches}{The distribution P(y) and its branches}}
+\label{app:branches}
+Obtaining $P(y)$ from $P(x)$, as in Ref.~\cite[App.~C]{qian2025}, requires solving $y=\mathcal{M}(x)$ for $x$, and this inverse is not unique.
+$\mathcal{M}$ vanishes at $x=0,\tfrac12,1$ and reaches its maximum $\ln(4/3)$ at $x_\pm=\tfrac12\pm\tfrac{\sqrt2}{4}$ ($\theta=\pi/8$ and $3\pi/8$, respectively), so $[0,1]$ splits into four intervals,
+\begin{equation}
+[0,x_-],\qquad [x_-,\tfrac12],\qquad [\tfrac12,x_+],\qquad [x_+,1],
+\end{equation}
+on each of which $\mathcal{M}$ is monotonic and hence invertible.
+These are the \emph{branches}: every $y\in(0,\ln\frac43)$ is reached once on each branch, at $x_k(y)$, $k=1,\dots,4$.
+The change-of-variables formula sums over them,
+\begin{equation}
+P(y)=\sum_{k=1}^{4}\frac{P(x_k(y))}{|\mathcal{M}'(x_k(y))|},\qquad
+x_k(y)=\frac12\pm\frac14\sqrt{2\pm2e^{-y/2}\sqrt{4-3e^{y}}} ,
+\end{equation}
+where the roots $x_k(y)$ are those given in Ref.~\cite[App.~C]{qian2025} and the two independent signs label the four branches.
+(Reference~\cite{qian2025} writes $\mathcal{M}'(x)$ without absolute value; since $\mathcal{M}'<0$ on two branches, $|\mathcal{M}'|$ is what makes $P(y)\ge0$.)
+The resulting $P(y)$ contains nested square roots of $e^{y}$, and $\int y\,P(y)\,dy$ has no evident antiderivative.
+
+Averaging over $x$ avoids the inversion.
+On branch $k$, substitute $y=\mathcal{M}(x)$, so $dy=|\mathcal{M}'(x)|\,dx$ (with the limits oriented so that the integral is positive), and the Jacobian cancels:
+\begin{equation}
+\int y\,P(y)\,dy=\sum_{k=1}^{4}\int_{\text{branch }k}\mathcal{M}(x)\,\frac{P(x)}{|\mathcal{M}'(x)|}\,|\mathcal{M}'(x)|\,dx
+=\int_0^1\mathcal{M}(x)\,P(x)\,dx ,
+\end{equation}
+because the four branches together cover $[0,1]$ exactly once.
+This is Eq.~\eqref{eq:yx}.
+
+\section{\texorpdfstring{Evaluation of $I_1$ and $I_2$}{Evaluation of I1 and I2}}
+\label{app:integrals}
+\emph{$I_1$.}
+Substitute $v=u^3$ ($dv=3u^2\,du$, $v\in[0,1]$) and integrate by parts:
+\begin{equation}
+I_1=\frac13\int_0^1\ln(1+v^2)\,dv
+=\frac13\left(\Big[v\ln(1+v^2)\Big]_0^1-\int_0^1\frac{2v^2}{1+v^2}\,dv\right).
+\end{equation}
+The boundary term is $\ln2$. Writing $\frac{2v^2}{1+v^2}=2-\frac{2}{1+v^2}$ and using $\int_0^1\frac{dv}{1+v^2}=\arctan1=\frac{\pi}{4}$,
+\begin{equation}
+\int_0^1\frac{2v^2}{1+v^2}\,dv=2-\frac{\pi}{2}
+\qquad\Longrightarrow\qquad
+I_1=\frac13\left(\ln2-2+\frac{\pi}{2}\right).
+\end{equation}
+
+\emph{$I_2$.}
+Integrate by parts with $u^2\,du=d(u^3/3)$ and $\frac{d}{du}\ln(1+u^2)=\frac{2u}{1+u^2}$:
+\begin{equation}
+I_2=\Big[\tfrac{u^3}{3}\ln(1+u^2)\Big]_0^1-\frac23\int_0^1\frac{u^4}{1+u^2}\,du
+=\frac{\ln2}{3}-\frac23\int_0^1\frac{u^4}{1+u^2}\,du .
+\end{equation}
+Polynomial division gives $\dfrac{u^4}{1+u^2}=u^2-1+\dfrac{1}{1+u^2}$, so
+\begin{equation}
+\int_0^1\frac{u^4}{1+u^2}\,du=\frac13-1+\frac{\pi}{4}=\frac{\pi}{4}-\frac23
+\qquad\Longrightarrow\qquad
+I_2=\frac{\ln2}{3}-\frac{\pi}{6}+\frac49 .
+\end{equation}
+
+\emph{Combination.}
+\begin{equation}
+I_1-I_2=\left(\frac{\ln2}{3}-\frac23+\frac{\pi}{6}\right)-\left(\frac{\ln2}{3}-\frac{\pi}{6}+\frac49\right)
+=\frac{\pi}{3}-\frac{10}{9},
+\qquad
+\bar y=-3\,(I_1-I_2)=\frac{10}{3}-\pi .
+\end{equation}
+
+\section{Numerical checks}
+\label{app:numerics}
+The script \texttt{scripts/verify\_haar\_average.py} performs the following checks.
+\begin{enumerate}
+\item Quadrature of Eq.~\eqref{eq:yx} and of its $\theta$-form (Appendix~\ref{app:sre}) agrees with $10/3-\pi$ to machine precision; quadrature of $I_1$ and $I_2$ agrees with Eq.~\eqref{eq:I12}.
+\item The paper's $P(y)$~\cite[App.~C]{qian2025} integrates to $1$, and its mean agrees with $10/3-\pi$ to better than $10^{-11}$.
+\item Eq.~\eqref{eq:Mu} agrees with a direct evaluation of $\frac14\sum_{\mu\nu}R_{\mu\nu}^4$ for $\cos\theta|00\rangle+\sin\theta|11\rangle$. This tests the SRE of the Schmidt form, not its minimality, which is taken from Ref.~\cite[App.~B]{qian2025}.
+\item Haar-random states are sampled as normalized complex Gaussian $2\times2$ coefficient matrices, whose squared singular values are the Schmidt weights.
+For $4\times10^5$ samples, a Kolmogorov--Smirnov test of the sampled $x$ against Eq.~\eqref{eq:Px} gives $p$-values between $0.03$ and $0.99$ over six seeds, and the Monte Carlo mean of Eq.~\eqref{eq:M} with the default seed is $0.19156\pm0.00013$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{qian2025}
+D.~Qian and J.~Wang, \emph{Quantum non-local nonstabilizerness}, Phys.\ Rev.\ A \textbf{111}, 052443 (2025), arXiv:2502.06393. Section and appendix numbers cited here refer to arXiv:2502.06393v4.
+
+\bibitem{leone2022}
+L.~Leone, S.~F.~E. Oliviero, and A.~Hamma, \emph{Stabilizer R\'enyi entropy}, Phys.\ Rev.\ Lett.\ \textbf{128}, 050402 (2022).
+
+\bibitem{lloyd1988}
+S.~Lloyd and H.~Pagels, \emph{Complexity as thermodynamic depth}, Ann.\ Phys.\ \textbf{188}, 186 (1988).
+
+\bibitem{page1993}
+D.~N. Page, \emph{Average entropy of a subsystem}, Phys.\ Rev.\ Lett.\ \textbf{71}, 1291 (1993).
+
+\bibitem{sen1996}
+S.~Sen, \emph{Average entropy of a quantum subsystem}, Phys.\ Rev.\ Lett.\ \textbf{77}, 1 (1996).
+
+\bibitem{zyczkowski2001}
+K.~\.Zyczkowski and H.-J. Sommers, \emph{Induced measures in the space of mixed quantum states}, J.\ Phys.\ A \textbf{34}, 7111 (2001).
+
+\bibitem{omega2026}
+\emph{Preregister: closed form of the Qian--Wang Haar mean of two-qubit non-local nonstabilizerness}, GitHub issue \#16544 in the repository the-omega-institute/trureturing, posted by an automated account (14 October 2026), \url{https://github.com/the-omega-institute/trureturing/issues/16544}. Not peer-reviewed.
+
+\bibitem{omega2026pr}
+\emph{Settle the Qian--Wang question: the Haar mean of two-qubit non-local nonstabilizerness is $10/3-\pi$}, GitHub pull request \#16570 in the repository the-omega-institute/trureturing, merged 14 October 2026, Lean~4 module \texttt{NonlocalNonstabilizernessHaarMean}, \url{https://github.com/the-omega-institute/trureturing/pull/16570}. Not peer-reviewed.
+
+\bibitem{lean4human2026}
+Lean4Human, \emph{Checked proof: Qian--Wang's Haar-mean question for two-qubit non-local nonstabilizerness}, Lean~4 formalization, GitHub release (10 December 2026), \url{https://github.com/lean4human/L4H-20261210-015730-963D-QianWangNonlocalNonstabilizernessHaarMean}. Not peer-reviewed.
+\ifdefined\outlookbib\outlookbib\fi
+\end{thebibliography}
+
+\end{document}
