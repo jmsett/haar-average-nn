@@ -2,6 +2,8 @@
 
 Juan Manuel Henning and Salwa Shaglel, Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology (TUHH).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25194900.svg)](https://doi.org/10.5281/zenodo.25194900)
+
 ## Result
 
 Qian & Wang ([arXiv:2502.06393](https://arxiv.org/abs/2502.06393), Phys. Rev. A **111**, 052443 (2025)) showed that the non-local nonstabilizerness (NN, based on the second stabilizer Rényi entropy) of a two-qubit pure state depends only on its entanglement spectrum. They computed its Haar average numerically (≈ 0.1917) and left a closed form open. The closed form is
@@ -42,12 +44,14 @@ Further results will be added here as they are obtained.
   author       = {Henning, Juan Manuel and Shaglel, Salwa},
   title        = {Closed form for the {Haar}-averaged two-qubit non-local nonstabilizerness},
   year         = {2026},
-  howpublished = {GitHub repository, \url{https://github.com/jmsett/haar-average-nn}},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25194900},
+  url          = {https://github.com/jmsett/haar-average-nn},
   note         = {The value $10/3-\pi$ appeared earlier in the-omega-institute/trureturing \#16544 and PR \#16570}
 }
 ```
 
-GitHub's "Cite this repository" button uses `CITATION.cff`.
+The DOI 10.5281/zenodo.25194900 always resolves to the latest release; each release also has its own DOI (v1.0.0: [10.5281/zenodo.25194901](https://doi.org/10.5281/zenodo.25194901)). GitHub's "Cite this repository" button uses `CITATION.cff`.
 
 ## License
 
