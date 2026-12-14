@@ -1,0 +1,21 @@
+{
+  "title": "Closed form for the Haar-averaged two-qubit non-local nonstabilizerness",
+  "upload_type": "software",
+  "description": "<p>Derivation and numerical verification of the closed form 10/3 &minus; &pi; for the Haar average of the two-qubit non-local nonstabilizerness based on the second stabilizer R&eacute;nyi entropy, a question left open by D. Qian and J. Wang, Phys. Rev. A 111, 052443 (2025). Contains the manuscript (LaTeX and PDF) and a Python verification script.</p><p>The value 10/3 &minus; &pi; appeared earlier, without peer review, in GitHub issue the-omega-institute/trureturing #16544 and pull request #16570 (14 October 2026), and in a Lean4Human formalization (10 December 2026); see the README for the full timeline.</p>",
+  "creators": [
+    {
+      "name": "Henning, Juan Manuel",
+      "affiliation": "Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology (TUHH)"
+    },
+    {
+      "name": "Shaglel, Salwa",
+      "affiliation": "Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology (TUHH)"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["nonstabilizerness", "magic", "stabilizer Renyi entropy", "Haar random states"],
+  "related_identifiers": [
+    {"identifier": "10.1103/PhysRevA.111.052443", "relation": "references", "scheme": "doi"}
+  ],
+  "notes": "Code in scripts/ is licensed under the MIT License; the manuscript and README under CC BY 4.0."
+}
