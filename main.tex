@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{dsfont}
+\usepackage{graphicx}
+\usepackage{authblk}
+\usepackage{xurl}
+\usepackage{xcolor}
+\definecolor{linkblue}{rgb}{0.15,0.55,0.85}
+\usepackage[colorlinks,allcolors=linkblue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+
+\title{Closed form for the Haar-averaged two-qubit\\ non-local nonstabilizerness}
+\author[1]{Juan Manuel Henning}
+\author[1]{Salwa Shaglel}
+\affil[1]{Institute for Quantum Inspired and Quantum Optimization, Hamburg University of Technology, Blohmstraße 15, 21079 Hamburg, Germany}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\input{sections/abstract.tex}
+\input{sections/introduction.tex}
+\input{sections/setup.tex}
+\input{sections/derivation.tex}
+\input{sections/numerical_verification.tex}
+\input{sections/discussion.tex}
+
+
+\input{sections/acknowledgments.tex}
+
+\appendix
+\input{sections/app_schmidt_form.tex}
+\input{sections/app_haar_density.tex}
+\input{sections/app_distribution.tex}
+\input{sections/app_integrals.tex}
+\input{sections/app_numerical_checks.tex}
+
+\begin{thebibliography}{99}
+\input{sections/bibliography.tex}
+\end{thebibliography}
+
+\end{document}

@@ -6,7 +6,7 @@ Juan Manuel Henning and Salwa Shaglel, Institute for Quantum Inspired and Quantu
 
 ## Result
 
-Qian & Wang ([arXiv:2502.06393](https://arxiv.org/abs/2502.06393), Phys. Rev. A **111**, 052443 (2025)) showed that the non-local nonstabilizerness (NN, based on the second stabilizer Rényi entropy) of a two-qubit pure state depends only on its entanglement spectrum. They computed its Haar average numerically (≈ 0.1917) and left a closed form open. The closed form is
+Qian & Wang ([arXiv:2502.06393](https://arxiv.org/abs/2502.06393), Phys. Rev. A **111**, 052443 (2025)) showed that the non-local nonstabilizerness (NN, based on the second-order stabilizer Rényi entropy) of a two-qubit pure state depends only on its entanglement spectrum. They computed its Haar average numerically (≈ 0.1917) and left a closed form open. The closed form is
 
 $$\langle \mathcal{M} \rangle_{\mathrm{Haar}} = \frac{10}{3} - \pi \approx 0.191741 .$$
 
@@ -25,16 +25,16 @@ We thank the authors of these postings; the manuscript cites all three.
 
 ## What this repository adds
 
-- **A paper-style derivation** that a reader can follow step by step (`haar_average_NN.tex` / `.pdf`). It includes the Pauli expectation values of the two-qubit Schmidt form, which give the NN formula.
-- **A shorter evaluation of the integral.** The factorization $(1+u^2)(1-u^2+u^4)=1+u^6$ splits the logarithm into two textbook integrals. This needs no primitive of the full integrand and no branch analysis of $P(y)$.
+- **A paper-style derivation** that a reader can follow step by step (`haar_average_NN.pdf`). It includes the Pauli expectation values of the two-qubit Schmidt form, which give the NN formula.
+- **A shorter evaluation of the integral.** The factorization $(1+u^2)(1-u^2+u^4)=1+u^6$ splits the logarithm into two textbook integrals. This needs no antiderivative of the full integrand and no branch analysis of $P(y)$.
 - **Two corrections to App. C of Qian & Wang.** The Haar spectrum should read $\{\cos^2\theta,\sin^2\theta\}$, and the change of variables to $P(y)$ needs $|\mathcal{M}'|$. As far as we can see, the earlier postings do not flag either.
-- **Reproducible numerical checks** (`scripts/verify_haar_average.py`): quadrature, the mean of the paper's $P(y)$, the SRE formula against a direct Pauli sum, and Monte Carlo sampling of Haar-random states with a Kolmogorov–Smirnov test.
+- **Reproducible numerical checks** (`scripts/verify_haar_average.py`): numerical integration, the mean of the paper's $P(y)$, the SRE formula against a direct Pauli sum, and Monte Carlo sampling of Haar-random states with a Kolmogorov–Smirnov test.
 
 Further results will be added here as they are obtained.
 
 ## Files
 
-- `haar_average_NN.tex` / `.pdf`: the manuscript. Build it with `latexmk -pdf haar_average_NN.tex`.
+- `haar_average_NN.pdf`: the manuscript. Its source is `main.tex`, with one file per section in `sections/`. Build it with `latexmk -pdf -jobname=haar_average_NN main.tex`.
 - `scripts/verify_haar_average.py`: all the numerical checks. Run it with `python3 scripts/verify_haar_average.py [--samples N] [--seed S]`. It needs NumPy and SciPy and was tested with Python 3.12, NumPy 1.26 and SciPy 1.11.
 
 ## How to cite

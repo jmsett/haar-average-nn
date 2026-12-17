@@ -1,0 +1,48 @@
+\section{Two-qubit SRE in Schmidt form}
+\label{app:sre}
+Following Ref.~\cite[App.~B]{qian2025}, write $R_{\mu\nu}\equiv\langle\psi_\theta|\sigma_\mu\otimes\sigma_\nu|\psi_\theta\rangle$ for $|\psi_\theta\rangle=\cos\theta|00\rangle+\sin\theta|11\rangle$, with $\mu,\nu\in\{0,x,y,z\}$, $\sigma_{x,y,z}$ the Pauli matrices, and $\sigma_0\equiv\mathds{1}$.
+Using $\sigma_z|0\rangle=|0\rangle$, $\sigma_z|1\rangle=-|1\rangle$,
+\begin{equation}
+(\sigma_z\otimes\mathds{1})|\psi_\theta\rangle=\cos\theta|00\rangle-\sin\theta|11\rangle
+\quad\Longrightarrow\quad
+R_{z0}=\cos^2\theta-\sin^2\theta=\cos2\theta .
+\end{equation}
+Likewise $R_{0z}=\cos2\theta$, and $R_{zz}=R_{00}=1$ because $\sigma_z\otimes\sigma_z$ leaves $|00\rangle$ and $|11\rangle$ unchanged.
+Using $\sigma_x|0\rangle=|1\rangle$, $\sigma_x|1\rangle=|0\rangle$,
+\begin{equation}
+(\sigma_x\otimes\sigma_x)|\psi_\theta\rangle=\cos\theta|11\rangle+\sin\theta|00\rangle
+\quad\Longrightarrow\quad
+R_{xx}=2\sin\theta\cos\theta=\sin2\theta .
+\end{equation}
+With $\sigma_y|0\rangle=i|1\rangle$, $\sigma_y|1\rangle=-i|0\rangle$, the same steps give $(\sigma_y\otimes\sigma_y)|\psi_\theta\rangle=-\cos\theta|11\rangle-\sin\theta|00\rangle$, so $R_{yy}=-\sin2\theta$, while the two cross terms cancel in $R_{xy}=R_{yx}=0$.
+The remaining eight entries have exactly one of $\mu,\nu$ in $\{x,y\}$, so $\sigma_\mu\otimes\sigma_\nu$ flips one qubit and maps $|\psi_\theta\rangle$ into $\mathrm{span}\{|01\rangle,|10\rangle\}$, which is orthogonal to $|\psi_\theta\rangle$; these entries vanish.
+In summary, the only nonzero entries are
+\begin{equation}
+R_{00}=R_{zz}=1,\qquad
+R_{z0}=R_{0z}=\cos2\theta,\qquad
+R_{xx}=-R_{yy}=\sin2\theta ,
+\end{equation}
+in agreement with the matrix $R$ of Ref.~\cite[App.~B]{qian2025}.
+With $u=\cos2\theta$, so $\sin^22\theta=1-u^2$,
+\begin{equation}
+\frac14\sum_{\mu\nu}R_{\mu\nu}^4=\frac14\left(2+2u^4+2(1-u^2)^2\right)=1-u^2+u^4 ,
+\qquad\text{so}\qquad
+M(|\psi_\theta\rangle)=-\ln\!\left(1-u^2+u^4\right).
+\label{eq:Mu}
+\end{equation}
+
+\emph{Equivalence of the three forms in Eq.~\eqref{eq:M}.}
+Applying $\cos2\alpha=2\cos^2\alpha-1$ twice,
+\begin{equation}
+\cos4\theta=2u^2-1,\qquad \cos8\theta=2(2u^2-1)^2-1=8u^4-8u^2+1
+\;\;\Longrightarrow\;\; 7+\cos8\theta=8\left(1-u^2+u^4\right),
+\end{equation}
+and $u=2x-1$ gives $1-u^2=4x(1-x)$, hence $u^2(1-u^2)=-4x(x-1)(1-2x)^2$ and $1-u^2+u^4=1+4x(x-1)(1-2x)^2$.
+
+\emph{The average in the variable $\theta$.}
+In the variable of Ref.~\cite{qian2025}, $x=\cos^2\theta$ with $\theta\in[0,\pi/2]$ gives $dx=-\sin(2\theta)\,d\theta$ and $1-2x=-\cos2\theta$; reversing the limits to absorb the sign,
+\begin{equation}
+\langle\mathcal{M}\rangle_{\mathrm{Haar}}=\int_0^{\pi/2}3\cos^2(2\theta)\,\sin(2\theta)\,
+\ln\!\left(\frac{8}{7+\cos(8\theta)}\right)d\theta .
+\end{equation}
+The substitution $u=\cos2\theta$, $du=-2\sin(2\theta)\,d\theta$, returns Eq.~\eqref{eq:yu}.

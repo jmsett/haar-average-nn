@@ -1,0 +1,24 @@
+\section{Setup}
+\label{sec:setup}
+\emph{NN of two-qubit pure states.}
+Let $|\Psi\rangle$ have entanglement spectrum $\{x,1-x\}$, i.e.\ let these be the eigenvalues of its one-qubit reduced states (the Schmidt weights), with $x\equiv\cos^2\theta$ and $\theta\in[0,\pi/2]$.
+By the Theorem and Corollary of Ref.~\cite{qian2025} (Sec.~III; proof in its App.~B),
+\begin{equation}
+\mathcal{M}=\ln\!\left(\frac{8}{7+\cos(8\theta)}\right)
+=-\ln\!\big(1+4x(x-1)(1-2x)^2\big)
+=-\ln\!\left(1-u^2+u^4\right),
+\quad u\equiv2x-1=\cos2\theta .
+\label{eq:M}
+\end{equation}
+Here $u=\lambda_1-\lambda_2$ with $(\lambda_1,\lambda_2)=(x,1-x)$, the difference of the two Schmidt weights.
+The last form follows directly from the Pauli expectation values of the Schmidt form $|\psi_\theta\rangle=\cos\theta|00\rangle+\sin\theta|11\rangle$ (Appendix~\ref{app:sre}).
+$\mathcal{M}$ vanishes for product ($u=\pm1$) and maximally entangled ($u=0$) states, and is maximal, $\ln(4/3)$, at $u^2=\tfrac12$.
+
+\emph{Haar density of the Schmidt weight.}
+For a Haar-random two-qubit pure state, the Schmidt weight $x$, with no ordering imposed between $x$ and $1-x$, has density~\cite{lloyd1988,page1993,zyczkowski2001}
+\begin{equation}
+P(x)=3(1-2x)^2,\qquad x\in[0,1],
+\label{eq:Px}
+\end{equation}
+as used in Ref.~\cite[App.~C]{qian2025}.
+Both $P(x)$ and $\mathcal{M}(x)$ are invariant under $x\leftrightarrow1-x$, the relabeling of the two eigenvalues (Appendix~\ref{app:haar}).

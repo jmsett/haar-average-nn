@@ -1,0 +1,20 @@
+\section{Discussion}
+\label{sec:discussion}
+Equation~\eqref{eq:result} is the NN counterpart of Page's average entanglement entropy, which for two qubits is $\langle S\rangle_{\mathrm{Haar}}=1/3$~\cite{page1993,foong1994,sen1996}.
+The two-qubit result rests on the Theorem of Ref.~\cite{qian2025}, that the Schmidt form minimizes the second-order SRE over local unitaries, and applies to NN defined with the second-order SRE.
+Averaging over the Schmidt weight, as in Sec.~\ref{sec:derivation}, works for any function of it, for instance the statistical moments $\int_0^1\mathcal{M}(x)^q P(x)\,dx$ of the NN distribution, but their closed forms are not addressed here.
+
+\emph{Random two-qubit states.}
+The average NN, $0.192$, can be compared with two different values.
+The first is the largest NN of any two-qubit state, $\ln(4/3)\approx0.288$: on average, a random state reaches $67\%$ of this maximum, whereas its average entanglement entropy, $1/3$, is only $48\%$ of the largest possible value, $\ln2$.
+
+The second is the nonstabilizerness of the same random states before the minimization over local unitaries, i.e.\ their SRE $M$.
+By the definition of $M$ in Sec.~\ref{sec:intro}, $e^{-M}$ is the normalized sum of the fourth powers of the Pauli expectation values, and its Haar average over $N$-qubit states is known exactly, $\langle e^{-M}\rangle_{\mathrm{Haar}}=4/(2^N+3)$~\cite{leone2022}.
+Since $-\ln$ is convex, Jensen's inequality turns this into a lower bound on the average of $M$ itself, also given in Ref.~\cite{leone2022},
+\begin{equation}
+\langle M\rangle_{\mathrm{Haar}}=\big\langle-\ln e^{-M}\big\rangle_{\mathrm{Haar}}\ge-\ln\big\langle e^{-M}\big\rangle_{\mathrm{Haar}}=\ln\frac{2^N+3}{4},
+\label{eq:jensen}
+\end{equation}
+which is $\ln(7/4)\approx0.560$ for $N=2$.
+The best local unitaries thus lower the average from at least $0.560$ to $0.192$.
+At most $35\%$ of the average nonstabilizerness of a random two-qubit state is non-local; the other $65\%$ or more is local and can be removed.

@@ -1,7 +1,7 @@
 {
   "title": "Closed form for the Haar-averaged two-qubit non-local nonstabilizerness",
   "upload_type": "software",
-  "description": "<p>Derivation and numerical verification of the closed form 10/3 &minus; &pi; for the Haar average of the two-qubit non-local nonstabilizerness based on the second stabilizer R&eacute;nyi entropy, a question left open by D. Qian and J. Wang, Phys. Rev. A 111, 052443 (2025). Contains the manuscript (LaTeX and PDF) and a Python verification script.</p><p>The value 10/3 &minus; &pi; appeared earlier, without peer review, in GitHub issue the-omega-institute/trureturing #16544 and pull request #16570 (14 October 2026), and in a Lean4Human formalization (10 December 2026); see the README for the full timeline.</p>",
+  "description": "<p>Derivation and numerical verification of the closed form 10/3 &minus; &pi; for the Haar average of the two-qubit non-local nonstabilizerness based on the second-order stabilizer R&eacute;nyi entropy, a question left open by D. Qian and J. Wang, Phys. Rev. A 111, 052443 (2025). Contains the manuscript (LaTeX and PDF) and a Python verification script.</p><p>The value 10/3 &minus; &pi; appeared earlier, without peer review, in GitHub issue the-omega-institute/trureturing #16544 and pull request #16570 (14 October 2026), and in a Lean4Human formalization (10 December 2026); see the README for the full timeline.</p>",
   "creators": [
     {
       "name": "Henning, Juan Manuel",

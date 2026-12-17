@@ -1,7 +1,7 @@
-"""Numerical checks for haar_average_NN.tex.
+"""Numerical checks for the manuscript (main.tex).
 
 Verifies the closed form  <M>_Haar = 10/3 - pi  for the Haar-averaged
-two-qubit non-local nonstabilizerness (NN) with the second stabilizer
+two-qubit non-local nonstabilizerness (NN) with the second-order stabilizer
 Renyi entropy, against:
 
   1. direct quadrature of the x-integral (Sec. 3) and its theta form (App. A);
@@ -54,7 +54,7 @@ PAULIS = [
 
 
 def sre2(psi):
-    """Second stabilizer Renyi entropy (natural log) of a two-qubit pure state."""
+    """Second-order stabilizer Renyi entropy (natural log) of a two-qubit pure state."""
     s = sum(abs(psi.conj() @ np.kron(a, b) @ psi) ** 4
             for a in PAULIS for b in PAULIS)
     return -np.log(s / 4)

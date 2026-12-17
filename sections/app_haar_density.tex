@@ -1,0 +1,16 @@
+\section{\texorpdfstring{Haar density and the symmetry $x\leftrightarrow1-x$}{Haar density and the symmetry x <-> 1-x}}
+\label{app:haar}
+For a Haar-random pure state on $\mathbb{C}^{d_A}\otimes\mathbb{C}^{d_B}$ ($d_A\le d_B$), the eigenvalues of the reduced density matrix $\rho_A$ of the smaller side are distributed as~\cite{lloyd1988,page1993,zyczkowski2001}
+\begin{equation}
+P(\lambda_1,\dots,\lambda_{d_A})\propto
+\delta\Big(1-\sum_i\lambda_i\Big)\prod_{i<j}(\lambda_i-\lambda_j)^2\prod_i\lambda_i^{\,d_B-d_A},
+\end{equation}
+where $\delta$ is the Dirac delta function, which enforces $\sum_i\lambda_i=1$.
+This density was first obtained by Lloyd and Pagels~\cite{lloyd1988} and is derived explicitly, with its normalization, in Ref.~\cite[Eqs.~(30)--(31)]{zyczkowski2001}.
+For two qubits ($d_A=d_B=2$) the last product is $1$, and setting $\lambda_1=x$, $\lambda_2=1-x$ gives $P(x)\propto(1-2x)^2$; the normalization $\int_0^1(1-2x)^2\,dx=\tfrac13$ yields Eq.~\eqref{eq:Px}.
+The factor $(\lambda_i-\lambda_j)^2$ vanishes when two eigenvalues coincide, so a random state rarely has two nearly equal eigenvalues.
+For two qubits the eigenvalues coincide at $x=\tfrac12$, the maximally entangled states, so $P(\tfrac12)=0$ and random states are rarely close to maximally entangled.
+
+\emph{The symmetry $x\leftrightarrow1-x$.}
+Nothing fixes which of the two eigenvalues is called $\lambda_1$, so $x$ runs over all of $[0,1]$, and swapping them, $x\mapsto1-x$, only changes the sign of $u=2x-1$.
+Both $P(x)=3u^2$ and $\mathcal{M}=-\ln(1-u^2+u^4)$ are even in $u$ and therefore unchanged, so ordering the eigenvalues ($x\in[\tfrac12,1]$, where the density doubles to $6(1-2x)^2$) gives the same average.

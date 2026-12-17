@@ -2,7 +2,7 @@ Licensing of this repository
 ============================
 
 - Code (scripts/): MIT License, full text below.
-- Text and figures (the manuscript haar_average_NN.tex and its PDF, README.md):
+- Text and figures (main.tex, sections/, haar_average_NN.pdf, README.md):
   Creative Commons Attribution 4.0 International (CC BY 4.0), full text in
   LICENSE-CC-BY-4.0.txt, https://creativecommons.org/licenses/by/4.0/
 

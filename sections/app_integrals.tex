@@ -1,0 +1,36 @@
+\section{\texorpdfstring{Evaluation of $I_1$ and $I_2$}{Evaluation of I1 and I2}}
+\label{app:integrals}
+
+\emph{$I_1$.}
+Substitute $v=u^3$ ($dv=3u^2\,du$, $v\in[0,1]$) and integrate by parts:
+\begin{equation}
+I_1=\frac13\int_0^1\ln(1+v^2)\,dv
+=\frac13\left(\Big[v\ln(1+v^2)\Big]_0^1-\int_0^1\frac{2v^2}{1+v^2}\,dv\right).
+\end{equation}
+The boundary term is $\ln2$. Writing $\frac{2v^2}{1+v^2}=2-\frac{2}{1+v^2}$ and using $\int_0^1\frac{dv}{1+v^2}=\arctan1=\frac{\pi}{4}$,
+\begin{equation}
+\int_0^1\frac{2v^2}{1+v^2}\,dv=2-\frac{\pi}{2}
+\qquad\Longrightarrow\qquad
+I_1=\frac13\left(\ln2-2+\frac{\pi}{2}\right).
+\end{equation}
+
+\emph{$I_2$.}
+Integrate by parts with $u^2\,du=d(u^3/3)$ and $\frac{d}{du}\ln(1+u^2)=\frac{2u}{1+u^2}$:
+\begin{equation}
+I_2=\Big[\tfrac{u^3}{3}\ln(1+u^2)\Big]_0^1-\frac23\int_0^1\frac{u^4}{1+u^2}\,du
+=\frac{\ln2}{3}-\frac23\int_0^1\frac{u^4}{1+u^2}\,du .
+\end{equation}
+Polynomial division gives $\dfrac{u^4}{1+u^2}=u^2-1+\dfrac{1}{1+u^2}$, so
+\begin{equation}
+\int_0^1\frac{u^4}{1+u^2}\,du=\frac13-1+\frac{\pi}{4}=\frac{\pi}{4}-\frac23
+\qquad\Longrightarrow\qquad
+I_2=\frac{\ln2}{3}-\frac{\pi}{6}+\frac49 .
+\end{equation}
+
+\emph{Combination.}
+\begin{equation}
+I_1-I_2=\left(\frac{\ln2}{3}-\frac23+\frac{\pi}{6}\right)-\left(\frac{\ln2}{3}-\frac{\pi}{6}+\frac49\right)
+=\frac{\pi}{3}-\frac{10}{9},
+\qquad
+\langle\mathcal{M}\rangle_{\mathrm{Haar}}=-3\,(I_1-I_2)=\frac{10}{3}-\pi .
+\end{equation}

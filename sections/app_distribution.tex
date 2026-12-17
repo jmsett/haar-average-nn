@@ -1,0 +1,20 @@
+\section{\texorpdfstring{The distribution $P(y)$ and its branches}{The distribution P(y) and its branches}}
+\label{app:branches}
+Obtaining $P(y)$ from $P(x)$, as in Ref.~\cite[App.~C]{qian2025}, requires the inverse of $\mathcal{M}$, i.e.\ solving $y=\mathcal{M}(x)$ for $x$ at given $y$, and this equation has four solutions.
+$\mathcal{M}$ vanishes at $x=0,\tfrac12,1$ and reaches its maximum $\ln(4/3)$ at $x_\pm=\tfrac12\pm\tfrac{\sqrt2}{4}$ ($\theta=\pi/8$ and $3\pi/8$, respectively), so $[0,1]$ splits into four intervals,
+\begin{equation}
+[0,x_-],\qquad [x_-,\tfrac12],\qquad [\tfrac12,x_+],\qquad [x_+,1],
+\end{equation}
+on each of which $\mathcal{M}$ is monotonic and hence invertible.
+These are the \emph{branches}: every $y\in(0,\ln\frac43)$ is reached once on each branch, at $x_k(y)$, $k=1,\dots,4$.
+The change-of-variables formula sums over them,
+\begin{equation}
+P(y)=\sum_{k=1}^{4}\frac{P(x_k(y))}{|\mathcal{M}'(x_k(y))|},\qquad
+x_k(y)=\frac12\pm\frac14\sqrt{2\pm2e^{-y/2}\sqrt{4-3e^{y}}} ,
+\end{equation}
+where the roots $x_k(y)$ are those given in Ref.~\cite[App.~C]{qian2025} and the two independent signs label the four branches.
+Two formulas in Ref.~\cite[App.~C]{qian2025} differ from ours and need correcting before the two derivations are compared.
+The spectrum is written there as $\{\cos\theta,\sin\theta\}$; it should read $\{\cos^2\theta,\sin^2\theta\}$.
+The change-of-variables formula is written with $\mathcal{M}'(x)$ without absolute value; since $\mathcal{M}$ decreases with $x$ on two of the four intervals, $[x_-,\tfrac12]$ and $[x_+,1]$, $\mathcal{M}'$ is negative there, and $|\mathcal{M}'|$ is what makes $P(y)\ge0$.
+
+The earlier proof~\cite{omega2026,omega2026pr} computes the average from $P(y)$ directly, branch by branch, with an explicit antiderivative of $y\,P(y)$, i.e.\ a function $G$ with $G'(y)=y\,P(y)$.

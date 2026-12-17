@@ -1,0 +1,10 @@
+\section{Numerical checks}
+\label{app:numerics}
+The script \texttt{scripts/verify\_haar\_average.py} performs the following checks.
+\begin{enumerate}
+\item Numerical integration of Eq.~\eqref{eq:yx} and of its $\theta$-form (Appendix~\ref{app:sre}) agrees with $10/3-\pi$ to machine precision; numerical integration of $I_1$ and $I_2$ agrees with Eq.~\eqref{eq:I12}.
+\item The distribution $P(y)$ of Ref.~\cite[App.~C]{qian2025} integrates to $1$, and its mean agrees with $10/3-\pi$ to better than $10^{-11}$.
+\item Eq.~\eqref{eq:Mu} agrees with a direct evaluation of $\frac14\sum_{\mu\nu}R_{\mu\nu}^4$ for $\cos\theta|00\rangle+\sin\theta|11\rangle$. This tests the SRE of the Schmidt form, not its minimality, which is taken from Ref.~\cite[App.~B]{qian2025}.
+\item Haar-random states are sampled as normalized complex Gaussian $2\times2$ coefficient matrices, whose squared singular values are the Schmidt weights.
+For $4\times10^5$ samples, a Kolmogorov--Smirnov test of the sampled $x$ against Eq.~\eqref{eq:Px} gives $p$-values between $0.03$ and $0.99$ over six seeds, and the Monte Carlo mean of Eq.~\eqref{eq:M} with the default seed is $0.19156\pm0.00013$.
+\end{enumerate}

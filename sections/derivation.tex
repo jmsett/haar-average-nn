@@ -1,0 +1,33 @@
+\section{Derivation}
+\label{sec:derivation}
+
+\emph{Averaging over the Schmidt weight.}
+Reference~\cite{qian2025} derives the distribution $P(y)$ of $y\equiv\mathcal{M}$ and evaluates the Haar average $\langle\mathcal{M}\rangle_{\mathrm{Haar}}=\int y\,P(y)\,dy$ numerically.
+Since $y$ is a function of $x$, its mean is equivalently
+\begin{equation}
+\langle\mathcal{M}\rangle_{\mathrm{Haar}}=\int_0^1\mathcal{M}(x)\,P(x)\,dx
+=-\int_0^1 3(1-2x)^2\,\ln\!\big(1+4x(x-1)(1-2x)^2\big)\,dx .
+\label{eq:yx}
+\end{equation}
+This form requires neither $P(y)$ nor the inverse of $\mathcal{M}(x)$, which is four-valued (Appendix~\ref{app:branches}), and its integrand is a polynomial times the logarithm of a polynomial.
+
+\emph{Evaluation.}
+With $u=2x-1$, $P(x)\,dx=\tfrac32u^2\,du$ and Eq.~\eqref{eq:M} give an even integrand on $[-1,1]$, so
+\begin{equation}
+\langle\mathcal{M}\rangle_{\mathrm{Haar}}=-\frac32\int_{-1}^{1}u^2\ln\!\left(1-u^2+u^4\right)du
+=-3\int_0^1u^2\ln\!\left(1-u^2+u^4\right)du .
+\label{eq:yu}
+\end{equation}
+The sum of cubes, $(1+u^2)(1-u^2+u^4)=1+u^6$, splits the logarithm, $\ln(1-u^2+u^4)=\ln(1+u^6)-\ln(1+u^2)$, so that
+\begin{equation}
+\int_0^1u^2\ln\!\left(1-u^2+u^4\right)du=I_1-I_2,\qquad
+I_1=\int_0^1u^2\ln(1+u^6)\,du,\quad
+I_2=\int_0^1u^2\ln(1+u^2)\,du .
+\end{equation}
+Substituting $v=u^3$ in $I_1$ and integrating both by parts (Appendix~\ref{app:integrals}),
+\begin{equation}
+I_1=\frac13\left(\ln2-2+\frac{\pi}{2}\right),\qquad
+I_2=\frac{\ln2}{3}-\frac{\pi}{6}+\frac49 .
+\label{eq:I12}
+\end{equation}
+The $\ln2$ terms cancel, $I_1-I_2=\pi/3-10/9$, and Eq.~\eqref{eq:yu} gives Eq.~\eqref{eq:result}.

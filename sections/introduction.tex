@@ -1,0 +1,23 @@
+\section{Introduction}
+\label{sec:intro}
+The non-local nonstabilizerness (NN), or non-local magic, of a bipartite pure state is the nonstabilizerness that no local unitary can remove~\cite{cao2024,cao2025}, defined as~\cite[Eq.~(1)]{qian2025}
+\begin{equation}
+\mathcal{M}(|\Psi\rangle)=\min_{U_A\otimes U_B}M\big(U_A\otimes U_B|\Psi\rangle\big),
+\end{equation}
+where, throughout, $M$ is the second-order stabilizer R\'enyi entropy (SRE)~\cite{leone2022} with the natural logarithm,
+\begin{equation}
+M(|\psi\rangle)=-\ln\Big(\frac{1}{2^N}\sum_{P \in \mathcal{P}_N}\langle\psi|P|\psi\rangle^4\Big),
+\end{equation}
+where $N$ is the number of qubits and $\mathcal{P}_N$ is the $N$-qubit Pauli group modulo phases.
+
+Qian and Wang~\cite{qian2025} showed that for two-qubit pure states $\mathcal{M}$ is an explicit function of the entanglement spectrum, and derived the distribution of $\mathcal{M}$ over Haar-random states.
+They noted that a closed form for the Haar average of $\mathcal{M}$, analogous to Page's result for the entanglement entropy~\cite{page1993,foong1994,sen1996}, remained open; numerically it is $\approx0.1917$~\cite[Sec.~III and App.~C]{qian2025}.
+Here we obtain
+\begin{equation}
+\langle\mathcal{M}\rangle_{\mathrm{Haar}}=\frac{10}{3}-\pi\approx0.191741 .
+\label{eq:result}
+\end{equation}
+The same value was posted earlier, without peer review, in a public GitHub issue that also reduces $\langle\mathcal{M}\rangle_{\mathrm{Haar}}$ to the integral of Eq.~\eqref{eq:yu} and evaluates it with an explicit antiderivative, i.e.\ a function whose derivative is the integrand (Appendix~\ref{app:branches})~\cite{omega2026}.
+A computer-checked proof, written in Lean~4, was added to the same repository on the same day~\cite{omega2026pr}, and a second one was released later~\cite{lean4human2026}.
+We obtained the result independently.
+Here we give a short derivation that evaluates the integral through an elementary factorization and verify it numerically.
