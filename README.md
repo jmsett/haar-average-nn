@@ -27,7 +27,7 @@ We thank the authors of these postings; the manuscript cites all three.
 
 - **A paper-style derivation** that a reader can follow step by step (`haar_average_NN.pdf`). It includes the Pauli expectation values of the two-qubit Schmidt form, which give the NN formula.
 - **A shorter evaluation of the integral.** The factorization $(1+u^2)(1-u^2+u^4)=1+u^6$ splits the logarithm into two textbook integrals. This needs no antiderivative of the full integrand and no branch analysis of $P(y)$.
-- **Two corrections to App. C of Qian & Wang.** The Haar spectrum should read $\{\cos^2\theta,\sin^2\theta\}$, and the change of variables to $P(y)$ needs $|\mathcal{M}'|$. As far as we can see, the earlier postings do not flag either.
+- **A note for comparing with App. C of Qian & Wang.** We write the Haar spectrum as $\{\cos^2\theta,\sin^2\theta\}$ and use $|\mathcal{M}'|$ in the change of variables to $P(y)$, where their text has $\{\cos\theta,\sin\theta\}$ and $\mathcal{M}'$. This does not affect their $P(y)$ or their average, and our numerical checks agree with both.
 - **Reproducible numerical checks** (`scripts/verify_haar_average.py`): numerical integration, the mean of the paper's $P(y)$, the SRE formula against a direct Pauli sum, and Monte Carlo sampling of Haar-random states with a Kolmogorov–Smirnov test.
 
 Further results will be added here as they are obtained.
